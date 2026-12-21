@@ -1,0 +1,73 @@
+.first-app {
+  --ink: #1d1a2b;
+  --soft: #5e5b6b;
+  --line: #dddbe3;
+  --paper: #f5f4f0;
+  --go: #2a5bd7;
+  --ok: #1f6f4a;
+  --warn: #a3261b;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.45 system-ui, sans-serif;
+  border: 1px solid var(--line);
+}
+.first-app * { box-sizing: border-box; }
+.first-app h1, .first-app h2, .first-app h3, .first-app h4, .first-app p { margin: 0; }
+.first-app button, .first-app input { font: inherit; color: inherit; }
+.first-app button { cursor: pointer; }
+.first-app :focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-bottom: 18px; }
+.top h1 { font-size: 24px; }
+.top p { color: var(--soft); font-size: 14px; }
+.lang { display: flex; border: 1px solid var(--ink); flex: none; }
+.lang button { border: 0; background: #fff; padding: 6px 10px; min-height: 36px; }
+.lang [aria-pressed='true'] { background: var(--ink); color: #fff; }
+
+.clock { background: var(--ink); color: #fff; padding: 18px 20px; }
+.clock strong { display: block; font-size: 30px; line-height: 1.15; }
+.clock p { color: #cfcde0; margin-top: 4px; }
+.clock.safe { background: var(--ok); }
+.clock.late { background: var(--warn); }
+.clock.safe strong { font-size: 22px; }
+
+.me { margin-top: 14px; padding: 16px; background: var(--paper); display: grid; gap: 12px; }
+.me label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
+.me input[type='date'] { padding: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-height: 44px; }
+.me fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.me legend { font-size: 14px; color: var(--soft); margin-bottom: 6px; }
+.pill { display: flex !important; gap: 6px; align-items: center; padding: 6px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink) !important; min-height: 40px; }
+.pill:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.check { display: flex !important; gap: 8px; align-items: center; color: var(--ink) !important; min-height: 40px; }
+.path { border-top: 1px solid var(--line); padding-top: 10px; }
+.path p { font-size: 14px; color: var(--soft); }
+
+.steps { list-style: none; margin: 18px 0 0; padding: 0; }
+.steps > li { border-top: 1px solid var(--line); }
+.head { width: 100%; display: flex; gap: 12px; align-items: center; padding: 14px 0; border: 0; background: none; text-align: left; }
+.num { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 50%; font-weight: 700; font-size: 14px; }
+.next .num { border-color: var(--go); color: var(--go); }
+.done .num { background: var(--ok); border-color: var(--ok); color: #fff; }
+.name { flex: 1; font-weight: 600; }
+.done .name { color: var(--soft); }
+.state { font-size: 13px; padding: 2px 8px; background: #fff3d6; color: #7a4a00; }
+.body { padding: 0 0 16px 42px; display: grid; gap: 12px; }
+.body > p { color: var(--soft); font-size: 15px; }
+.body h2 { font-size: 14px; }
+.link { border: 0; background: none; padding: 0; text-align: left; color: var(--go); text-decoration: underline; min-height: 32px; }
+.letter { background: var(--paper); padding: 14px; display: grid; gap: 10px; }
+.letter .note { font-size: 13px; color: var(--soft); }
+.letter pre { margin: 0; white-space: pre-wrap; font: 14px/1.5 system-ui, sans-serif; }
+.letter button { justify-self: start; border: 1px solid var(--ink); background: #fff; padding: 6px 14px; min-height: 40px; }
+.main { min-height: 48px; border: 0; background: var(--go); color: #fff !important; font-weight: 700; }
+.slots, .bring { list-style: none; margin: 0; padding: 0; }
+.slots li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.slots button { border: 1px solid var(--go); background: #fff; color: var(--go); padding: 6px 14px; min-height: 40px; font-weight: 600; }
+.bring li { padding: 6px 0 6px 22px; position: relative; font-size: 15px; }
+.bring li::before { content: ''; position: absolute; left: 0; top: 11px; width: 12px; height: 12px; border: 2px solid var(--ink); }
+.ok { color: var(--ok); font-weight: 600; }
+.after { margin-top: 12px; padding: 16px; background: #e8f1ec; }
+.after h2 { font-size: 16px; margin-bottom: 6px; }
