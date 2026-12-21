@@ -15,7 +15,10 @@ test('from outside the EU the path is in person, and it explains why', async () 
   render(<App />);
   expect(screen.getByText('In person, at a Bürgeramt')).toBeInTheDocument();
   await user.click(screen.getByLabelText('Other EU country'));
-  await user.click(screen.getByLabelText('I have a BundID account'));
+  await user.click(screen.getByLabelText(/I have a BundID account/));
+  // Still in person: she arrived from abroad.
+  expect(screen.getByText('In person, at a Bürgeramt')).toBeInTheDocument();
+  await user.click(screen.getByLabelText('I moved here from abroad'));
   expect(screen.getByText('Online, with your BundID')).toBeInTheDocument();
 });
 
@@ -44,4 +47,14 @@ test('no accessibility violations', async () => {
   expect(await axeViolations(container)).toEqual([]);
   await user.click(screen.getByRole('button', { name: 'Message for your landlord' }));
   expect(await axeViolations(container)).toEqual([]);
+});
+
+test('when copying fails, it says so instead of showing "Copied"', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) }, configurable: true });
+  await user.click(screen.getByRole('button', { name: /message/i }));
+  await user.click(screen.getByRole('button', { name: 'Copy' }));
+  expect(screen.getByRole('status')).toHaveTextContent('Copying did not work here');
+  expect(screen.queryByRole('button', { name: 'Copied' })).not.toBeInTheDocument();
 });

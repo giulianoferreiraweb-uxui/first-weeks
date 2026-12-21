@@ -1,14 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { tabTo } from './keyboard';
 
 test('register, keyboard only', async ({ page }) => {
   await page.goto('/');
   const next = async (name: string | RegExp) => {
-    const target = page.getByRole('button', { name, exact: typeof name === 'string' });
-    for (let i = 0; i < 40 && !(await target.first().evaluate(el => el === document.activeElement)); i++) {
-      await page.keyboard.press('Tab');
-    }
-    await expect(target.first()).toBeFocused();
+    await tabTo(page, page.getByRole('button', { name, exact: typeof name === 'string' }).first());
     await page.keyboard.press('Enter');
   };
   await next('I have it');

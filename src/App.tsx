@@ -6,7 +6,7 @@ import { letter, words, type Lang } from './words';
 const TODAY = '2026-12-21';
 const first: Person = {
   name: 'Ana Souza', address: 'Weserstraße 12, 12047 Berlin',
-  age: 31, citizenship: 'other', bundId: false, moveIn: '2026-12-15',
+  age: 31, citizenship: 'other', bundId: false, fromAbroad: true, moveIn: '2026-12-15',
   landlord: 'asked', form: false, appointment: null, bookedOn: null, registered: false
 };
 const SLOTS: Slot[] = [
@@ -20,7 +20,7 @@ export function App() {
   const [p, setP] = useState(first);
   const [open, setOpen] = useState<StepId | null>('landlord');
   const [showLetter, setShowLetter] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'no' | 'yes' | 'failed'>('no');
 
   const w = words[lang];
   const locale = lang === 'de' ? 'de-DE' : 'en-GB';
@@ -34,8 +34,13 @@ export function App() {
   const text = letter(p.name, p.address, new Intl.DateTimeFormat('de-DE').format(toDate(p.moveIn)));
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(text); } catch {}
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied('yes');
+    } catch {
+      // No clipboard (old browser, no permission): say so, the text is still there to select.
+      setCopied('failed');
+    }
   };
 
   return (
@@ -65,7 +70,7 @@ export function App() {
 
       <section className="me">
         <label>{w.movedIn}
-          <input type="date" value={p.moveIn} max={TODAY} onChange={event => set({ moveIn: event.target.value })} />
+          <input type="date" value={p.moveIn} max={TODAY} onChange={event => event.target.value && set({ moveIn: event.target.value })} />
         </label>
         <fieldset>
           <legend>{w.citizenship}</legend>
@@ -77,7 +82,10 @@ export function App() {
           ))}
         </fieldset>
         {p.citizenship !== 'other' && (
-          <label className="check"><input type="checkbox" checked={p.bundId} onChange={event => set({ bundId: event.target.checked })} />{w.bundId}</label>
+          <>
+            <label className="check"><input type="checkbox" checked={p.fromAbroad} onChange={event => set({ fromAbroad: event.target.checked })} />{w.fromAbroad}</label>
+            <label className="check"><input type="checkbox" checked={p.bundId} onChange={event => set({ bundId: event.target.checked })} />{w.bundId}</label>
+          </>
         )}
         <div className="path">
           <b>{online ? w.pathOnline : w.pathIn}</b>
@@ -107,7 +115,8 @@ export function App() {
                         <div className="letter">
                           <p className="note">{w.messageNote}</p>
                           <pre lang="de">{text}</pre>
-                          <button onClick={copy}>{copied ? w.copied : w.copy}</button>
+                          <button onClick={copy}>{copied === 'yes' ? w.copied : w.copy}</button>
+                          {copied === 'failed' && <p className="note" role="status">{w.copyFailed}</p>}
                         </div>
                       )}
                       <button className="main" onClick={() => { set({ landlord: 'received' }); setOpen('form'); }}>{w.markReceived}</button>

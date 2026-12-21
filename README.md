@@ -8,13 +8,15 @@ Registering your address in Germany (Anmeldung) in the two weeks after moving in
 
 **The rules live outside React.** `src/rules.ts` answers four questions: the deadline, online or in person, which steps are still open, and whether the person is on time. The screen only shows the answers.
 
-**Online or in person is one function.** Online needs an adult, German or EU citizenship and a BundID account. `path()` takes exactly those three fields (`Pick<Person, ...>`), so nothing else can sneak into the decision.
+**Online or in person is one function.** Online needs an adult, German or EU citizenship, a move within Germany (arriving from abroad means going in person) and an ID card with the online function plus a BundID account. `path()` takes exactly those fields (`Pick<Person, ...>`), so nothing else can sneak into the decision.
 
 **An appointment booked in time counts.** In Berlin the visit can be after the two weeks, as long as it was booked before. That is a separate rule, `onTime()`, with its own test, because it is the part people get wrong.
 
 **Dates are read at noon,** so the two weeks don't change with the time zone of the phone.
 
 **Two languages, one shape.** German and English strings share a type (`Words`). A missing German line is a compile error, not a blank space.
+
+**The demo has a fixed today,** 21 December 2026, so its dates and deadlines stay the same whenever it is opened.
 
 ## What the tests caught
 

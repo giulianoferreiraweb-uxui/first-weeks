@@ -8,6 +8,7 @@ export type Person = {
   age: number;
   citizenship: Citizenship;
   bundId: boolean;
+  fromAbroad: boolean;
   moveIn: string;
   landlord: 'asked' | 'received';
   form: boolean;
@@ -27,10 +28,12 @@ export const deadline = (moveIn: string): Date => addDays(moveIn, 14);
 export const daysLeft = (moveIn: string, today: string): number =>
   Math.round((deadline(moveIn).getTime() - toDate(today).getTime()) / DAY);
 
-// Online registration needs an adult with German or EU citizenship and a BundID account.
-export function path({ age, citizenship, bundId }: Pick<Person, 'age' | 'citizenship' | 'bundId'>): 'online' | 'inPerson' {
+// Online registration (Berlin): an adult with German or EU citizenship, moving within Germany,
+// with an ID card that has the online function and a BundID account. Arriving from abroad means going in person.
+export function path({ age, citizenship, bundId, fromAbroad }: Pick<Person, 'age' | 'citizenship' | 'bundId' | 'fromAbroad'>): 'online' | 'inPerson' {
   if (age < 18) return 'inPerson';
   if (citizenship === 'other') return 'inPerson';
+  if (fromAbroad) return 'inPerson';
   return bundId ? 'online' : 'inPerson';
 }
 
@@ -55,8 +58,15 @@ export function onTime(person: Person, today: string): boolean {
 }
 
 // The tax ID comes by post. If it has not arrived three months after registering, ask for it.
-export function taxIdCheck(registeredOn: string): Date {
-  const end = toDate(registeredOn);
-  end.setMonth(end.getMonth() + 3);
+export const taxIdCheck = (registeredOn: string): Date => addMonths(registeredOn, 3);
+
+// 30 November + 3 months is the end of February, not 2 March. Date.setMonth alone would roll over.
+export function addMonths(date: string | Date, months: number): Date {
+  const start = toDate(date);
+  const end = new Date(start);
+  end.setDate(1);
+  end.setMonth(end.getMonth() + months);
+  const last = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
+  end.setDate(Math.min(start.getDate(), last));
   return end;
 }

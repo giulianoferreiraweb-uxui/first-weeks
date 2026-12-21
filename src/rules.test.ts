@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { daysLeft, onTime, path, steps, taxIdCheck, type Person } from './rules';
 
-const ana: Person = { name: 'Ana', address: 'Weserstraße 12', age: 31, citizenship: 'other', bundId: false, moveIn: '2026-12-15', landlord: 'asked', form: false, appointment: null, bookedOn: null, registered: false };
+const ana: Person = { name: 'Ana', address: 'Weserstraße 12', age: 31, citizenship: 'other', bundId: false, fromAbroad: false, moveIn: '2026-12-15', landlord: 'asked', form: false, appointment: null, bookedOn: null, registered: false };
 
 test('two weeks from moving in', () => {
   expect(daysLeft('2026-12-15', '2026-12-21')).toBe(8);
@@ -16,6 +16,14 @@ test('an EU citizen with a BundID can register online', () => {
   expect(path({ ...ana, citizenship: 'eu', bundId: true })).toBe('online');
   expect(path({ ...ana, citizenship: 'eu', bundId: false })).toBe('inPerson');
   expect(path({ ...ana, citizenship: 'de', bundId: true, age: 17 })).toBe('inPerson');
+});
+
+test('arriving from abroad means going in person, even with a German ID', () => {
+  expect(path({ ...ana, citizenship: 'de', bundId: true, fromAbroad: true })).toBe('inPerson');
+});
+
+test('the tax ID check after 30 November falls on the last day of February', () => {
+  expect(taxIdCheck('2026-11-30').toDateString()).toBe(new Date(2027, 1, 28).toDateString());
 });
 
 test('the in person path has an appointment step', () => {
