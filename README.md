@@ -1,5 +1,7 @@
 # First Two Weeks
 
+[![CI](https://github.com/giulianoferreiraweb-ai/first-weeks/actions/workflows/ci.yml/badge.svg)](https://github.com/giulianoferreiraweb-ai/first-weeks/actions/workflows/ci.yml)
+
 Registering your address in Germany (Anmeldung) in the two weeks after moving in. It works out if you can do it online, what is still missing, and whether an appointment you already booked counts as on time.
 
 [Case study on Behance](https://www.behance.net/gallery/260280675/First-Two-Weeks-Registering-in-Germany-UXUI)
